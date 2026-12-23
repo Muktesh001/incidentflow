@@ -24,7 +24,7 @@ services:
       - "5678:5678"
     environment:
       N8N_BASIC_AUTH_USER: admin
-      N8N_BASIC_AUTH_PASSWORD: n8n-admin-change-in-production
+      N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:-n8n-change-this-password}
       N8N_HOST: localhost
       N8N_PORT: "5678"
       N8N_PROTOCOL: http
@@ -50,13 +50,9 @@ services:
       PORT: 5000
       MONGO_URI: mongodb://mongodb:27017
       MONGO_DB_NAME: incidentflow
-      JWT_SECRET: replace-with-32-char-min-secret-from-env-file
       JWT_EXPIRES_IN: 7d
       AUTH_REQUIRED: "false"
-      GEMINI_API_KEY: ""
-      GEMINI_MODEL: gemini-1.5-flash-latest
       N8N_WEBHOOK_URL: http://n8n:5678/webhook/incidentflow
-      N8N_API_KEY: ""
       INCIDENTFLOW_API_BASE: http://api:5000
       CORS_ORIGIN: "*"
       LOG_LEVEL: info

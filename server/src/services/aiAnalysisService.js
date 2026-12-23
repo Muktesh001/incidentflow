@@ -2,7 +2,7 @@ const { GoogleGenerativeAI } = require("@google/generative-ai");
 const { logger } = require("../config/logger");
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "";
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-1.5-flash-latest";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const INCIDENTFLOW_API_BASE = process.env.INCIDENTFLOW_API_BASE || "http://localhost:5000";
 
 const SEVERITY_WEIGHTS = { critical: 4, high: 3, medium: 2, low: 1 };
